@@ -1,6 +1,50 @@
-# OpenRouter 翻譯功能使用說明
+# Stream Translator GPT - OpenRouter 版本
 
-## 簡介
+## 專案來源
+
+本專案是基於 [stream-translator-gpt](https://github.com/ionic-bond/stream-translator-gpt) 所改裝的版本，主要增加了對 [OpenRouter](https://openrouter.ai/) 的支援，讓使用者可以透過統一的 API 接口訪問多種大型語言模型進行翻譯。
+
+**原始專案：** https://github.com/ionic-bond/stream-translator-gpt
+
+## 專案功能
+
+本專案是一個即時語音轉錄與翻譯工具，主要功能包括：
+
+### 🎤 多種輸入來源
+- **直播串流**：使用 yt-dlp 從 YouTube、Twitch 等平台提取音訊
+- **本地檔案**：支援本地音訊/影片檔案
+- **麥克風輸入**：即時從電腦麥克風錄製音訊
+
+### 🚀 高效能語音轉錄
+- **Whisper**：OpenAI 官方 Whisper 模型（預設）
+- **Faster-Whisper**：使用 CTranslate2 加速，速度提升 4-5 倍
+- **SimulStreaming**：即時串流轉錄，降低延遲
+- **OpenAI Transcription API**：雲端轉錄服務，無需本地模型
+
+### 🌐 多種翻譯服務
+- **OpenRouter API**：統一接口訪問多種 LLM（GPT-4、Claude、Gemini 等）
+- **OpenAI GPT API**：直接使用 OpenAI 的 GPT 模型
+- **Google Gemini API**：使用 Google 的 Gemini 模型
+
+### 🎯 智能音訊處理
+- **VAD（語音活動檢測）**：使用 Silero-VAD 進行動態閾值音訊切片
+- **自動語言檢測**：自動識別音訊語言
+- **多種過濾器**：emoji_filter、japanese_stream_filter 等
+
+### 📤 多種輸出方式
+- **終端顯示**：即時在終端顯示轉錄和翻譯結果
+- **檔案保存**：將結果保存到文字檔案
+- **社交媒體整合**：支援 Discord、Telegram、Cqhttp 等平台
+
+### ⚡ 進階功能
+- **並行/串行翻譯**：可選擇並行（快速）或串行（上下文連貫）翻譯模式
+- **API Key 輪換**：支援多個 API Key 自動輪換使用
+- **代理支援**：支援 HTTP/HTTPS/SOCKS 代理
+- **重試機制**：翻譯失敗時自動重試
+
+## OpenRouter 翻譯功能使用說明
+
+### 簡介
 
 OpenRouter 是一個統一的 API 接口，讓您可以訪問多種大型語言模型（LLM）進行翻譯。本工具已整合 OpenRouter 支援，您可以使用各種模型如 GPT-4、Claude、Gemini 等進行翻譯。
 
